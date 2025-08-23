@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>INICIO</h1>
+        </div>
+        <nav>
+            <ul>
+                <li class="active"><i class="fas fa-home"></i> Inicio</li>
+                <li><i class="fas fa-chart-bar"></i> Estadísticas</li>
+                <li><i class="fas fa-users"></i> Usuarios</li>
+                <li><i class="fas fa-cog"></i> Configuración</li>
+                <li><i class="fas fa-sign-out-alt"></i> Salir</li>
+                      
+            <h5>-Carlos Mario Montoya Yepes</h5>
+            <h5>-Libardo Alcides Bedoya Carmona</h5>
+            </ul>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header>
+            <h1>Dashboard</h1>
+            <div class="user-info">
+                <span>Hola, Admin</span>
+                <img id="profilePic" src="https://media.licdn.com/dms/image/v2/D4E03AQHTjDrj8tRbDA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1691625721942?e=1758758400&v=beta&t=1ccXOxHOQr2Q4eZqdiVZ9-tygKIm8f4HERajhBO8leg" alt="Usuario" style="cursor:pointer;">   
+            </div>
+        </header>
+        <section class="cards">
+            <div class="card">
+                <h3>Usuarios</h3>
+                <p>1,245</p>
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="card">
+                <h3>Ventas</h3>
+                <p>$12,300</p>
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="card">
+                <h3>Visitas</h3>
+                <p>23,000</p>
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="card">
+                <h3>Mensajes</h3>
+                <p>34</p>
+                <i class="fas fa-envelope"></i>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>Resumen</h2>
+            <p>Bienvenido a tu panel de control. Aquí puedes ver las métricas principales y navegar por las diferentes secciones.</p>
+        </section>
+    </main>
+</body>
+
+
+<div id="modalProfilePic" class="modal-profile">
+    <span class="close-modal" id="closeModal">&times;</span>
+    <img class="modal-content-profile" id="imgModal">
+</div>
+<script>
+    const profilePic = document.getElementById('profilePic');
+    const modal = document.getElementById('modalProfilePic');
+    const modalImg = document.getElementById('imgModal');
+    const closeModal = document.getElementById('closeModal');
+    if(profilePic && modal && modalImg && closeModal) {
+        profilePic.onclick = function() {
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+        closeModal.onclick = function() {
+            modal.style.display = "none";
+        }
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    }
+</script>
+</body>
+</html>
